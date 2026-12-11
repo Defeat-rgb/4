@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Palabre — le village (test)</title>
+<meta name="theme-color" content="#15110e">
+<style>
+:root{--bg:#15110e;--panel:#211a15;--panel2:#2a211a;--line:#3a2e24;--tx:#f2e8d9;--mut:#a8998a;--acc:#e3a52e;--red:#d65a3b;--grn:#6fae6f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:manipulation}
+#wrap{display:flex;flex-direction:column;height:100%}
+#codeChip{font-size:11px;white-space:nowrap}
+#bar button,#bar a.btn{padding:6px 9px;font-size:14px}
+#bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#100c09;border-bottom:1px solid var(--line);flex:none}
+#bar b{color:var(--acc);font-family:Georgia,serif;font-size:18px}
+#bar .sp{flex:1}
+a.btn,button{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,a.btn:hover{border-color:var(--acc)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.pri{background:var(--acc);color:#241a0a;border-color:var(--acc);font-weight:600}
+input{font:inherit;color:var(--tx);background:#120e0b;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+#stage{position:relative;flex:1;min-height:0;background:#1c2a17}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hudc{background:#100c09cc;border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px}
+#msg{position:absolute;left:50%;top:48px;transform:translateX(-50%);max-width:90%;background:#2a211af0;border:1px solid var(--acc);border-radius:12px;padding:6px 12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
+#msg.on{opacity:1}
+#inside{position:absolute;inset:0;background:#0009;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+#dock{flex:none;background:#100c09;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#acts{display:flex;gap:6px;flex-wrap:wrap;min-height:38px;margin-bottom:6px}
+#emo{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}
+#emo button{flex:none;padding:3px 8px;font-size:19px;border-radius:12px}
+#emo.g button{font-size:12px}
+#log{max-height:64px;overflow-y:auto;font-size:13px;color:var(--mut);margin-bottom:4px}
+#log b{cursor:pointer}
+#chatrow{display:flex;gap:6px}
+.overlay{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:80vh;overflow:auto}
+.sheet .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sheet .row button{flex:1 1 130px}
+.hide{display:none!important}
+small,.note{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="bar">
+<a class="btn" href="/" aria-label="Retour au Carrefour">← Carrefour</a>
+<b>Village</b>
+<span class="sp"></span>
+<span id="codeChip" class="hudc"></span>
+<button id="btnBook" style="display:none">📓 Carnet</button>
+<button id="mute" aria-label="Son">🔊</button>
+</div>
+<div id="stage">
+<canvas id="cv"></canvas>
+<div id="hud"><span class="hudc" id="hPhase" style="font-weight:600;color:#ffd25a"></span><span class="hudc" id="hRole" style="display:none;pointer-events:auto;cursor:pointer"></span><span class="hudc" id="hCaisse"></span><span class="hudc" id="hPlayers"></span><span class="hudc" id="hCarry"></span></div>
+<div id="msg"></div>
+<div id="inside" class="hide"><div class="hudc" style="font-size:16px">Tu es à l'intérieur</div><button id="exitBtn" class="pri">Sortir</button></div>
+</div>
+<div id="dock">
+<div id="acts"></div>
+<div id="emo"></div>
+<div id="emo2" class="g" style="display:none"></div>
+<div id="log"></div>
+<form id="chatrow"><input id="say" maxlength="120" autocomplete="off" placeholder="Parler (les joueurs proches voient ta bulle)" aria-label="Message"><button class="pri">Envoyer</button></form>
+</div>
+</div>
+<div id="sheetWrap" class="overlay hide"><div class="sheet" id="sheet"></div></div>
+<script src="village.js"></script>
+</body>
+</html>
